@@ -4,7 +4,7 @@ import { formatPrice, formatDuration, formatPostedDate } from "@/lib/beats/forma
 import { licensePriceCents } from "@/lib/beats/licenses";
 import { waveformFor } from "@/lib/beats/waveform";
 import { useState } from "react";
-import { usePreviewPlayer } from "@/components/preview-player";
+import { usePreviewPlayer, type PreviewTrack } from "@/components/preview-player";
 import { BeatDialog } from "@/components/beat-dialog";
 import TiltedCard from "@/components/TiltedCard/TiltedCard";
 import type { StoreBeat } from "@/lib/beats/queries";
@@ -12,9 +12,12 @@ import { copyFor, type Locale } from "@/lib/i18n";
 
 export function BeatCard({
   beat,
+  queue,
   locale,
 }: {
   beat: StoreBeat;
+  // The list this card belongs to, which the player steps through.
+  queue: PreviewTrack[];
   locale: Locale;
 }) {
   const t = copyFor(locale);
@@ -99,7 +102,7 @@ export function BeatCard({
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => beat.previewUrl && toggle(beat.id, beat.previewUrl)}
+            onClick={() => beat.previewUrl && toggle(beat, queue)}
             disabled={!beat.previewUrl}
             aria-label={playing ? t.cardPauseLabel(beat.title) : t.cardPlayLabel(beat.title)}
             className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-foreground hover:text-background disabled:opacity-40"
@@ -145,6 +148,7 @@ export function BeatCard({
 
       <BeatDialog
         beat={beat}
+        queue={queue}
         locale={locale}
         open={expanded}
         onClose={() => setExpanded(false)}

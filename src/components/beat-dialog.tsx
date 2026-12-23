@@ -16,18 +16,20 @@ import {
   type LineLicense,
 } from "@/lib/beats/licenses";
 import { waveformFor } from "@/lib/beats/waveform";
-import { usePreviewPlayer } from "@/components/preview-player";
+import { usePreviewPlayer, type PreviewTrack } from "@/components/preview-player";
 import { useCart } from "@/components/cart/cart-provider";
 import { copyFor, type Locale } from "@/lib/i18n";
 import type { StoreBeat } from "@/lib/beats/queries";
 
 export function BeatDialog({
   beat,
+  queue,
   locale,
   open,
   onClose,
 }: {
   beat: StoreBeat;
+  queue: PreviewTrack[];
   locale: Locale;
   open: boolean;
   onClose: () => void;
@@ -194,7 +196,7 @@ export function BeatDialog({
           {!service && (
             <button
               type="button"
-              onClick={() => beat.previewUrl && toggle(beat.id, beat.previewUrl)}
+              onClick={() => beat.previewUrl && toggle(beat, queue)}
               disabled={!beat.previewUrl}
               className="mono w-fit border border-border px-4 py-3 text-xs transition-colors hover:border-foreground disabled:opacity-40"
             >
