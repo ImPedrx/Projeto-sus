@@ -81,7 +81,7 @@ export async function Home({ locale }: { locale: Locale }) {
         ) : (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {beats.map((beat) => (
-              <BeatCard key={beat.id} beat={beat} locale={locale} />
+              <BeatCard key={beat.id} beat={beat} queue={beats} locale={locale} />
             ))}
           </div>
         )}

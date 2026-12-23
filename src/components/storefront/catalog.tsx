@@ -34,7 +34,7 @@ export async function Catalog({
         <ul className="mt-10 divide-y divide-border border-y border-border">
           {beats.map((beat) => (
             <li key={beat.id}>
-              <BeatRow beat={beat} locale={locale} />
+              <BeatRow beat={beat} queue={beats} locale={locale} />
             </li>
           ))}
         </ul>

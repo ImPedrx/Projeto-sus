@@ -5,14 +5,23 @@ import { useState } from "react";
 import { formatPrice, formatDuration, formatPostedDate } from "@/lib/beats/format";
 import { licensePriceCents } from "@/lib/beats/licenses";
 import { waveformFor } from "@/lib/beats/waveform";
-import { usePreviewPlayer } from "@/components/preview-player";
+import { usePreviewPlayer, type PreviewTrack } from "@/components/preview-player";
 import { BeatDialog } from "@/components/beat-dialog";
 import type { StoreBeat } from "@/lib/beats/queries";
 import { copyFor, type Locale } from "@/lib/i18n";
 
 // The list counterpart of BeatCard: same beat, same dialog, laid out as a row
 // so titles, tempo and price line up down the page.
-export function BeatRow({ beat, locale }: { beat: StoreBeat; locale: Locale }) {
+export function BeatRow({
+  beat,
+  queue,
+  locale,
+}: {
+  beat: StoreBeat;
+  // The list this row belongs to, which the player steps through.
+  queue: PreviewTrack[];
+  locale: Locale;
+}) {
   const t = copyFor(locale);
   const [expanded, setExpanded] = useState(false);
   const { playingId, toggle } = usePreviewPlayer();
@@ -57,7 +66,7 @@ export function BeatRow({ beat, locale }: { beat: StoreBeat; locale: Locale }) {
       {!service && (
         <button
           type="button"
-          onClick={() => beat.previewUrl && toggle(beat.id, beat.previewUrl)}
+          onClick={() => beat.previewUrl && toggle(beat, queue)}
           disabled={!beat.previewUrl}
           aria-label={playing ? t.cardPauseLabel(beat.title) : t.cardPlayLabel(beat.title)}
           className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border transition-colors hover:bg-foreground hover:text-background disabled:opacity-40"
@@ -107,6 +116,7 @@ export function BeatRow({ beat, locale }: { beat: StoreBeat; locale: Locale }) {
 
       <BeatDialog
         beat={beat}
+        queue={queue}
         locale={locale}
         open={expanded}
         onClose={() => setExpanded(false)}
